@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>yaasir.co — Data Analytics & Reinforcement Learning Studio</title>
+  <meta name="description" content="Portfolio and studio site for Yaasir — Data Analytics, Reinforcement Learning, and IoT projects. Hire us for dashboards, ML/RL models, and embedded prototypes." />
+  <meta property="og:title" content="yaasir.co — Data Analytics & RL" />
+  <meta property="og:description" content="Showcasing projects in Data Analytics, Reinforcement Learning, and IoT. Freelance services and team opportunities." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=yaasir.co" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🚀</text></svg>">
+  <style>
+    :root{
+      --bg:#0b0f14; --bg-soft:#0f141b; --card:#121822; --muted:#99a3ad; --text:#e6edf3; --brand:#4cc9f0; --accent:#a3e635; --danger:#ef4444; --warn:#f59e0b; --ok:#22c55e;
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--brand);text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .tag{display:inline-block;padding:.25rem .6rem;border:1px solid #223041;border-radius:999px;font-size:.8rem;color:var(--muted)}
+    header.site{position:sticky;top:0;z-index:30;background:rgba(11,15,20,.7);backdrop-filter:blur(8px);border-bottom:1px solid #1e293b}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800}
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent))}
+    nav a{margin:0 .6rem;color:#cbd5e1}
+    nav a:hover{color:#fff}
+    .btn{display:inline-block;padding:.8rem 1rem;border-radius:12px;border:1px solid #1f2a37;background:linear-gradient(180deg,#121826,#0d121a);color:#e5e7eb;font-weight:600}
+    .btn:hover{border-color:#334155}
+    .btn.primary{background:linear-gradient(180deg,#1a2e40,#16202b);border-color:#254558;color:#e6f9ff}
+    .btn.cta{background:linear-gradient(180deg,#1d2c22,#111a15);border-color:#1f3b2a;color:#d1fae5}
+    .hero{padding:80px 0;background:radial-gradient(1200px 600px at 80% -10%,rgba(76,201,240,.15),transparent),radial-gradient(700px 400px at -10% 20%,rgba(163,230,53,.08),transparent)}
+    .hero h1{font-size:clamp(2.2rem,4vw,3.2rem);margin:0 0 .6rem}
+    .hero p{color:#9fb0c0;max-width:800px;font-size:1.05rem}
+    .grid{display:grid;gap:20px}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:900px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+    section{padding:64px 0;border-top:1px solid #0f172a}
+    h2{font-size:1.8rem;margin:0 0 18px}
+    .card{background:linear-gradient(180deg,var(--card),#0e1420);border:1px solid #1f2937;border-radius:16px;padding:18px}
+    .list{display:grid;gap:12px}
+    .list li{background:#101825;border:1px solid #1f2a37;border-radius:12px;padding:12px}
+    .kpis{display:flex;gap:20px;flex-wrap:wrap}
+    .kpis .kpi{flex:1;min-width:220px;background:#0f1520;border:1px solid #1f2a37;border-radius:14px;padding:16px}
+    .pill{display:inline-flex;gap:.4rem;align-items:center;border:1px solid #26364a;background:#0c121a;border-radius:999px;padding:.35rem .7rem;font-size:.9rem;color:#c6d3e1}
+    .badge{display:inline-block;border:1px dashed #2b3d55;border-radius:8px;padding:.25rem .5rem;color:#a3b1c2;font-size:.85rem}
+    .proj{display:flex;flex-direction:column;gap:10px}
+    .proj .title{font-weight:700}
+    .proj .desc{color:#9fb0c0;font-size:.95rem}
+    .proj .meta{display:flex;gap:8px;flex-wrap:wrap}
+    .price-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    @media(max-width:900px){.price-cards{grid-template-columns:1fr}}
+    .price{padding:20px;border-radius:16px;border:1px solid #243243;background:linear-gradient(180deg,#0f1621,#0c121a)}
+    .price h3{margin:0 0 10px}
+    .price .amt{font-size:2rem;font-weight:800}
+    .muted{color:#9fb0c0}
+    .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    @media(max-width:900px){.team{grid-template-columns:1fr}}
+    .member{display:flex;gap:14px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#1f2937,#0b1220);display:grid;place-items:center;font-weight:700}
+    form{display:grid;gap:12px}
+    input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #243243;background:#0b1118;color:#e6edf3}
+    label{font-size:.92rem;color:#a7b5c6}
+    footer{padding:28px 0;border-top:1px solid #0f172a;background:#0b1017;color:#9fb0c0}
+    .mobile-toggle{display:none}
+    @media(max-width:900px){
+      nav{display:none}
+      nav.open{display:block;position:absolute;top:64px;left:0;right:0;background:#0b1017;border-bottom:1px solid #1e293b;padding:12px}
+      nav a{display:block;padding:10px}
+      .mobile-toggle{display:inline-flex;align-items:center;gap:.5rem}
+    }
+    .success{border:1px solid #284e3b;background:#0f1a15;color:#b9f5d0;padding:.8rem;border-radius:10px;display:none}
+  </style>
+</head>
+<body>
+  <!-- NOTE: Create a file named CNAME in this repo with a single line: yaasir.co -->
+  <header class="site">
+    <div class="container wrap">
+      <div class="brand"><span class="dot"></span> yaasir.co</div>
+      <div class="mobile-toggle">
+        <button class="btn" id="menuBtn">Menu ▾</button>
+      </div>
+      <nav id="topnav">
+        <a href="#start">Start</a>
+        <a href="#about">Personal</a>
+        <a href="#education">Education</a>
+        <a href="#certs">Certifications</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#future">Future</a>
+        <a href="#team">My Team</a>
+        <a href="#join">Join Us</a>
+        <a href="#hire">Hire Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="container">
+        <div class="tag">Data Analytics • Reinforcement Learning • IoT</div>
+        <h1>We turn data into decisions — and RL into real-world impact.</h1>
+        <p>Welcome to <strong>yaasir.co</strong>, a boutique studio founded by Yaasir. We build dashboards, machine learning and reinforcement learning solutions, and IoT prototypes. Explore our work, meet the team, and partner with us.</p>
+        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <a class="btn primary" href="#hire">Hire Us</a>
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn cta" href="#join">Request to Join the Team</a>
+        </div>
+        <div class="kpis" style="margin-top:24px">
+          <div class="kpi"><div class="muted">Focus Areas</div><div style="font-weight:800;font-size:1.2rem">DA • RL • IoT</div></div>
+          <div class="kpi"><div class="muted">Location</div><div style="font-weight:800;font-size:1.2rem">Colombo, Sri Lanka</div></div>
+          <div class="kpi"><div class="muted">Availability</div><div style="font-weight:800;font-size:1.2rem">Freelance & Collaborations</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2>Personal Information</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <p><strong>Founder:</strong> Yaasir</p>
+            <p><strong>Role:</strong> Data Analyst & RL Engineer</p>
+            <p><strong>Interests:</strong> Big Data, IoT, Deep Learning, Edge AI</p>
+            <p><strong>Email:</strong> <a href="mailto:hello@yaasir.co">hello@yaasir.co</a></p>
+            <p><strong>Links:</strong> <a href="#" id="gh">GitHub</a> • <a href="#" id="li">LinkedIn</a> • <a href="#" id="fv">Fiverr</a></p>
+          </div>
+          <div class="card">
+            <p class="muted">Short bio (edit this): Student of Data Analytics with strong understanding of Reinforcement Learning. Built production-grade dashboards, ML pipelines, and IoT systems (ESP32). Passionate about solving real problems with data and automation.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <span class="pill">Python</span>
+              <span class="pill">Pandas</span>
+              <span class="pill">scikit-learn</span>
+              <span class="pill">TensorFlow</span>
+              <span class="pill">PyTorch</span>
+              <span class="pill">RL: Q-learning, DQN</span>
+              <span class="pill">IoT: ESP32</span>
+              <span class="pill">Tableau • Power BI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <h2>Education</h2>
+        <ul class="list">
+          <li><strong>BTEC Higher Nationals</strong> — BCAS Campus, School of Engineering & Technology — <span class="badge">Data Analytics</span></li>
+          <li><strong>APDA (Applied Programming for Data Analysis)</strong> — Python & R, statistical modeling, visualization</li>
+          <li><strong>Self-Learning</strong> — RL (Value Functions, Policy Gradients, DQN), Deep Learning</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="certs">
+      <div class="container">
+        <h2>Certifications</h2>
+        <ul class="list">
+          <li>Google Data Analytics (Coursera) — <span class="badge">(Add link)</span></li>
+          <li>DeepLearning.AI TensorFlow Developer — <span class="badge">(Add link)</span></li>
+          <li>Any RL / MLOps courses — <span class="badge">(Add link)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Data Analytics</h3>
+            <p class="muted">Pandas, NumPy, Matplotlib, Seaborn, SQL, Tableau, Power BI</p>
+          </div>
+          <div class="card">
+            <h3>Machine Learning & RL</h3>
+            <p class="muted">scikit-learn, TensorFlow, PyTorch, Q-Learning, SARSA, DQN, Policy Gradients</p>
+          </div>
+          <div class="card">
+            <h3>IoT & Systems</h3>
+            <p class="muted">ESP32, Arduino, Sensors (PIR, DHT11, Ultrasonic), Serial comms, Prototyping</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="grid cols-3">
+          <div class="card proj">
+            <div class="title">CityCare Hospital — Big Data Analytics</div>
+            <div class="desc">Optimized patient flow and resource allocation using dashboards and predictive analytics.</div>
+            <div class="meta"><span class="tag">Tableau</span><span class="tag">Python</span><span class="tag">EDA</span></div>
+            <div><a class="btn" href="#" target="_blank">View Case Study</a> <a class="btn" href="#" target="_blank">GitHub</a></div>
+          </div>
+          <div class="card proj">
+            <div class="title">Weather Data Analysis System (APDA)</div>
+            <div class="desc">Python + R integration, regression modeling, and visualizations over London weather dataset.</div>
+            <div class="meta"><span class="tag">Python</span><span class="tag">R</span><span class="tag">Regression</span></div>
+            <div><a class="btn" href="#" target="_blank">View Case Study</a> <a class="btn" href="#" target="_blank">GitHub</a></div>
+          </div>
+          <div class="card proj">
+            <div class="title">Smart Conference Room (IoT)</div>
+            <div class="desc">ESP32-driven occupancy detection, LEDs/buzzer logic, booking states, energy saving.</div>
+            <div class="meta"><span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">Sensors</span></div>
+            <div><a class="btn" href="#" target="_blank">View Case Study</a> <a class="btn" href="#" target="_blank">GitHub</a></div>
+          </div>
+          <div class="card proj">
+            <div class="title">Heart Disease Prediction</div>
+            <div class="desc">Multi-class classification (0–4 severity) with model explainability and ROC-AUC evaluation.</div>
+            <div class="meta"><span class="tag">scikit-learn</span><span class="tag">ML</span></div>
+            <div><a class="btn" href="#" target="_blank">View Case Study</a> <a class="btn" href="#" target="_blank">GitHub</a></div>
+          </div>
+          <div class="card proj">
+            <div class="title">Crypto Volatility Forecasting</div>
+            <div class="desc">Compared LSTM vs. Random Forest with sentiment features for risk-aware trading signals.</div>
+            <div class="meta"><span class="tag">TensorFlow</span><span class="tag">NLP</span></div>
+            <div><a class="btn" href="#" target="_blank">View Case Study</a> <a class="btn" href="#" target="_blank">GitHub</a></div>
+          </div>
+          <div class="card proj">
+            <div class="title">Smart Health Band (Dehydration/Stress)</div>
+            <div class="desc">Embedded sensors + rule-based detection, streaming telemetry to dashboards.</div>
+            <div class="meta"><span class="tag">IoT</span><span class="tag">Edge</span></div>
+            <div><a class="btn" href="#" target="_blank">View Case Study</a> <a class="btn" href="#" target="_blank">GitHub</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="future">
+      <div class="container">
+        <h2>Future Projects</h2>
+        <ul class="list">
+          <li><strong>RL for Smart Energy Rooms:</strong> Train DQN agents to minimize power usage while meeting comfort constraints.</li>
+          <li><strong>Hospital Scheduling with RL:</strong> Use policy gradients for operating room slot allocation.</li>
+          <li><strong>Edge AI Kit:</strong> ESP32 + TinyML demos for real-time anomaly detection.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <h2>My Team</h2>
+        <div class="team">
+          <div class="card member">
+            <div class="avatar">Y</div>
+            <div>
+              <div style="font-weight:700">Yaasir</div>
+              <div class="muted">Founder • Data Analytics & RL</div>
+            </div>
+          </div>
+          <div class="card member">
+            <div class="avatar">D</div>
+            <div>
+              <div style="font-weight:700">(Add Teammate)</div>
+              <div class="muted">Role • Skillset</div>
+            </div>
+          </div>
+          <div class="card member">
+            <div class="avatar">E</div>
+            <div>
+              <div style="font-weight:700">(Add Teammate)</div>
+              <div class="muted">Role • Skillset</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="join">
+      <div class="container">
+        <h2>Request to Join the Team</h2>
+        <p class="muted">We love collaborating with builders in data, ML/RL, and IoT. Tell us about yourself.</p>
+        <div class="card">
+          <form id="joinForm" action="#" method="POST">
+            <!-- Replace action with your Formspree/EmailJS endpoint later -->
+            <div class="grid cols-2">
+              <div>
+                <label>Full Name</label>
+                <input name="name" required placeholder="e.g., Jane Doe" />
+              </div>
+              <div>
+                <label>Email</label>
+                <input type="email" name="email" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="grid cols-2">
+              <div>
+                <label>Role</label>
+                <select name="role">
+                  <option>Data Analyst</option>
+                  <option>ML Engineer</option>
+                  <option>RL Researcher</option>
+                  <option>IoT/Embedded</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label>Portfolio / GitHub</label>
+                <input name="portfolio" placeholder="https://github.com/username" />
+              </div>
+            </div>
+            <div>
+              <label>Skills (comma‑separated)</label>
+              <input name="skills" placeholder="Python, RL, ESP32" />
+            </div>
+            <div>
+              <label>Message</label>
+              <textarea name="message" rows="5" placeholder="What do you want to work on?"></textarea>
+            </div>
+            <div class="success" id="joinSuccess">Thanks! We received your request.</div>
+            <button class="btn primary" type="submit">Submit Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="hire">
+      <div class="container">
+        <h2>Hire Us</h2>
+        <p class="muted">Clear packages for different engagement levels. For custom work, <a href="#contact">contact us</a>.</p>
+        <div class="price-cards">
+          <div class="price">
+            <h3>Starter</h3>
+            <div class="amt">$199</div>
+            <p class="muted">Data cleaning, 1 dashboard (Power BI/Tableau), basic insights.</p>
+            <ul class="list">
+              <li>Up to 2 data sources</li><li>PDF/PNG export</li><li>Email support</li>
+            </ul>
+            <a class="btn" href="#contact">Request</a>
+          </div>
+          <div class="price">
+            <h3>Pro</h3>
+            <div class="amt">$699</div>
+            <p class="muted">ML model (classification/regression), evaluation, handover notebook.</p>
+            <ul class="list">
+              <li>Feature engineering</li><li>Train/val report</li><li>Basic deployment guide</li>
+            </ul>
+            <a class="btn" href="#contact">Request</a>
+          </div>
+          <div class="price">
+            <h3>RL Lab</h3>
+            <div class="amt">$1,299</div>
+            <p class="muted">Prototype RL agent (Q-Learning/DQN) for a defined environment, experiment logs.</p>
+            <ul class="list">
+              <li>3–4 experiments</li><li>Metrics & plots</li><li>Next-steps roadmap</li>
+            </ul>
+            <a class="btn" href="#contact">Request</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2>Contact Us</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <p><strong>Email:</strong> <a href="mailto:hello@yaasir.co">hello@yaasir.co</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/0000000000" target="_blank">wa.me/0000000000</a> (replace with your number)</p>
+            <p><strong>Calendar:</strong> <a href="#" target="_blank">Schedule a call</a> (replace with Calendly/Cal.com)</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <span class="tag">Freelancing</span>
+              <span class="tag">Partnerships</span>
+              <span class="tag">Project Requests</span>
+            </div>
+          </div>
+          <div class="card">
+            <form id="contactForm" action="#" method="POST">
+              <div class="grid cols-2">
+                <div><label>Name</label><input name="name" required></div>
+                <div><label>Email</label><input type="email" name="email" required></div>
+              </div>
+              <div><label>Subject</label>
+                <select name="subject">
+                  <option>General</option>
+                  <option>Hire Us</option>
+                  <option>Request Project Information</option>
+                  <option>Call for Freelancing</option>
+                </select></div>
+              <div><label>Message</label><textarea name="message" rows="5" required></textarea></div>
+              <div class="success" id="contactSuccess">Message sent. We'll reply soon.</div>
+              <button class="btn primary" type="submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rfi">
+      <div class="container">
+        <h2>Request Project Information</h2>
+        <div class="card">
+          <form id="rfiForm" action="#" method="POST">
+            <div class="grid cols-2">
+              <div>
+                <label>Company / Organization</label>
+                <input name="org" placeholder="Company name" required />
+              </div>
+              <div>
+                <label>Contact Email</label>
+                <input type="email" name="email" placeholder="you@company.com" required />
+              </div>
+            </div>
+            <div class="grid cols-2">
+              <div>
+                <label>Project Type</label>
+                <select name="ptype">
+                  <option>Data Analytics</option>
+                  <option>Machine Learning</option>
+                  <option>Reinforcement Learning</option>
+                  <option>IoT / Embedded</option>
+                </select>
+              </div>
+              <div>
+                <label>Budget Range (USD)</label>
+                <select name="budget">
+                  <option>$200–$500</option>
+                  <option>$500–$1,000</option>
+                  <option>$1,000–$3,000</option>
+                  <option>$3,000+</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label>Brief</label>
+              <textarea name="brief" rows="5" placeholder="Describe your problem and desired outcomes" required></textarea>
+            </div>
+            <div class="success" id="rfiSuccess">Thanks! We'll get back with details.</div>
+            <button class="btn primary" type="submit">Submit RFI</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="freelance">
+      <div class="container">
+        <h2>Call for Freelancing</h2>
+        <p class="muted">We collaborate globally on short and long-term projects. If you need help with dashboards, ML/RL prototypes, or IoT builds, let's talk.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn primary" href="#contact">Start a Conversation</a>
+          <a class="btn" href="#hire">See Packages</a>
+          <a class="btn" href="https://wa.me/0000000000" target="_blank">WhatsApp Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> yaasir.co — Built on GitHub Pages</div>
+      <div style="display:flex;gap:10px">
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Fiverr</a>
+        <a href="#start">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('menuBtn')?.addEventListener('click',()=>{
+      const n = document.getElementById('topnav');
+      n.classList.toggle('open');
+    });
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id = a.getAttribute('href');
+        if(id && id.length>1){
+          e.preventDefault();
+          document.getElementById('topnav')?.classList.remove('open');
+          document.querySelector(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Fake form submissions (replace with Formspree/EmailJS later)
+    function mockSubmit(form, successId){
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const s = document.getElementById(successId);
+        if(s){ s.style.display='block'; setTimeout(()=>s.style.display='none', 4000); }
+        form.reset();
+      });
+    }
+    mockSubmit(document.getElementById('joinForm'), 'joinSuccess');
+    mockSubmit(document.getElementById('contactForm'), 'contactSuccess');
+    mockSubmit(document.getElementById('rfiForm'), 'rfiSuccess');
+  </script>
+</body>
+</html>
